@@ -99,3 +99,14 @@ module "vpc_endpoints" {
   interface_vpc_endpoint_type = var.interface_vpc_endpoint_type
   private_dns_enabled    = var.private_dns_enabled
 }
+
+module "bastion" {
+  source           = "./modules/bastion"
+  cluster_name     = var.cluster_name
+  vpc_id           = module.vpc.vpc_id
+  public_subnet_id = module.vpc.public_subnets_ids[0]
+ # pick first public subnet
+  ami_id           = var.bastion_ami_id
+  instance_type    = var.bastion_instance_type
+  key_name         = var.bastion_key_name
+}

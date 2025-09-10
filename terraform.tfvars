@@ -113,3 +113,8 @@ node_group_tags = {
 tags = {
   Name = "private-eks-cluster"
 }
+
+# Bastion configs
+bastion_ami_id        = "ami-0dba2cb6798deb6d8" # Amazon Linux 2 in eu-west-3
+bastion_instance_type = "t3.micro"
+bastion_key_name      = "my-keypair"  # Replace with your AWS keypair name

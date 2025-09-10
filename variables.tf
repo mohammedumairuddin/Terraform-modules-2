@@ -205,3 +205,15 @@ variable "endpoints_sg_name" {
 variable "endpoints_sg_description" {
   type = string
 }
+
+variable "bastion_ami_id" {
+  description = "Amazon Linux 2 AMI ID for your region"
+}
+
+variable "bastion_instance_type" {
+  default = "t3.micro"
+}
+
+variable "bastion_key_name" {
+  description = "Existing AWS Key Pair name to access bastion"
+}
